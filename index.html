@@ -1,5 +1,10 @@
-<!doctype html><html lang="en"><head>
+<!doctype html><html lang="en" data-theme="dark"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+try {
+    if (localStorage.getItem('portfolio-theme') === 'light') document.documentElement.dataset.theme = 'light';
+} catch {}
+</script>
 <title>Rohan Hazarika | Data Engineer</title>
 <meta name="description" content="Explore Rohan Hazarika’s data engineering projects in Snowflake, dbt, AWS and Databricks.">
 <style>
@@ -28,8 +33,58 @@ nav .contact{border:0;padding:10px 0}
 .links .btn{padding:11px 15px}
 @media(max-width:1110px){.copy .links{display:grid;grid-template-columns:max-content max-content;gap:10px}.copy .btn{justify-content:center}}
 @media(max-width:380px){.copy .links{grid-template-columns:auto auto;gap:6px}.copy .btn{padding:10px 6px;font-size:13px;gap:4px}}
-</style><link rel="stylesheet" href="projects.css"></head>
-<body id="top"><header><div class="wrap"><a class="logo" href="#top" aria-label="Rohan Hazarika home">RH<b>.</b></a><button type="button" class="menu" aria-controls="navigation" aria-expanded="false">Menu</button><nav id="navigation"><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#credentials">Credentials</a><a href="#about">About</a><a class="contact" href="#contact">Contact</a></nav></div></header>
+</style><link rel="stylesheet" href="projects.css"><style>
+#theme {display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;font:600 14px Arial;color:#254372;background:transparent;border:1px solid #c6d3e9;border-radius:24px;min-height:40px;padding:0 14px;margin-left:18px}
+#theme svg {width:17px;height:17px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round}
+#theme:hover {border-color:var(--blue);color:var(--blue)}
+header nav {margin-left:auto}
+details p strong {font-size:18px;line-height:1.45;color:#152850;letter-spacing:-.02em}
+details p {max-width:76ch;margin-bottom:10px}
+:focus-visible {outline:3px solid var(--blue);outline-offset:3px}
+@media(min-width:741px) and (max-width:1020px){header nav{gap:clamp(10px,1.8vw,18px);font-size:14px}.contact{padding:7px 12px}#theme{margin-left:12px;padding:0 10px}}
+@media(max-width:740px){#theme{margin-left:auto;margin-right:10px;min-height:38px}.menu{order:2}header nav{margin:0}}
+[data-theme=light] #theme .sun,[data-theme=dark] #theme .moon{display:none}
+[data-theme=dark]{color-scheme:dark;background:#0a1120}
+[data-theme=dark] body{--blue:#90b4ff;--line:#293951;--panel:#111e32;--chip:#1b2c47;--text:#f1f5ff;--secondary:#bdcbe1;color:var(--text);background:#0a1120}
+[data-theme=dark] header{background:#0a1120f7}
+[data-theme=dark] .hero{background:radial-gradient(ellipse at 76% 42%,#163267,transparent 55%),#0a1120}
+[data-theme=dark] .role:before{box-shadow:0 0 0 5px #213759;background:#76a5ff}
+[data-theme=dark] :is(p,nav,.stats span,.meta,.employment li,footer){color:var(--secondary)}
+[data-theme=dark] :is(#projects,#skills,#credentials,footer){background:#0d1728}
+[data-theme=dark] #projects{background:linear-gradient(#0a1120,#0b1424)}
+[data-theme=dark] :is(article,.stats,dialog,dialog .bar,.thumb,.menu,.btn,.bar button,#theme,#filters button){background:var(--panel);color:var(--text);border-color:var(--line)}
+[data-theme=dark] :is(.visual,.contact){border-color:#3c547b}
+[data-theme=dark] :is(.tags span,.flow span,.switch,.switch button){background:var(--chip);color:#cfdef8;border-color:var(--line)}
+[data-theme=dark] :is(summary,.sources a,.project .meta,.profile a,.flow span){color:var(--blue)}
+[data-theme=dark] details p strong{color:var(--text)}
+[data-theme=dark] :is(.btn.primary,#filters button[aria-pressed=true],.switch button[aria-pressed=true]){color:white;background:#285edb;border-color:#467bf2}
+[data-theme=dark] :is(.btn,.menu,.contact,.bar button,#theme,#filters button,.thumb,.switch button):hover{border-color:#80abff;color:white;background:#244578}
+[data-theme=dark] :is(summary,.sources a,.profile a):hover{color:#c1d7ff}
+@media(max-width:740px){[data-theme=dark] nav{background:var(--panel)}}
+</style></head>
+<body id="top"><header><div class="wrap"><a class="logo" href="#top" aria-label="Rohan Hazarika home">RH<b>.</b></a><button type="button" class="menu" aria-controls="navigation" aria-expanded="false">Menu</button><nav id="navigation"><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#credentials">Credentials</a><a href="#about">About</a><a class="contact" href="#contact">Contact</a></nav>
+<button id="theme" type="button" aria-label="Switch to light mode">
+<svg aria-hidden="true" class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+<svg aria-hidden="true" class="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg>
+<span>Light</span></button></div></header>
+<script>
+{
+    const rootElement = document.documentElement;
+    const toggle = document.getElementById('theme');
+    function updateLabel(){
+        const next = rootElement.dataset.theme === 'dark' ? 'Light' : 'Dark';
+        toggle.querySelector('span').textContent = next;
+        toggle.setAttribute('aria-label', 'Switch to ' + next.toLowerCase() + ' mode');
+    }
+    toggle.addEventListener('click', () => {
+        const next = rootElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        rootElement.dataset.theme = next;
+        updateLabel();
+        try { localStorage.setItem('portfolio-theme', next); } catch {}
+    });
+    updateLabel();
+}
+</script>
 <main><div class="hero"><div class="wrap"><div class="intro"><div class="copy"><div class="label role">Data Engineer</div>
 <h1>Rohan Hazarika<b>.</b></h1>
 <p>I build data pipelines and cloud warehouses that turn raw records into reliable analytics using AWS, Snowflake and Databricks.</p>
