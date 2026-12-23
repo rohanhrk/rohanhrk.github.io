@@ -44,23 +44,74 @@ details p {max-width:76ch;margin-bottom:10px}
 @media(min-width:741px) and (max-width:1020px){header nav{gap:clamp(10px,1.8vw,18px);font-size:14px}.contact{padding:7px 12px}#theme{margin-left:12px;padding:0 10px}}
 @media(max-width:740px){#theme{margin-left:auto;margin-right:10px;min-height:38px}.menu{order:2}header nav{margin:0}}
 [data-theme=light] #theme .sun,[data-theme=dark] #theme .moon{display:none}
-[data-theme=dark]{color-scheme:dark;background:#0a1120}
-[data-theme=dark] body{--blue:#90b4ff;--line:#293951;--panel:#111e32;--chip:#1b2c47;--text:#f1f5ff;--secondary:#bdcbe1;color:var(--text);background:#0a1120}
-[data-theme=dark] header{background:#0a1120f7}
-[data-theme=dark] .hero{background:radial-gradient(ellipse at 76% 42%,#163267,transparent 55%),#0a1120}
-[data-theme=dark] .role:before{box-shadow:0 0 0 5px #213759;background:#76a5ff}
-[data-theme=dark] :is(p,nav,.stats span,.meta,.employment li,footer){color:var(--secondary)}
-[data-theme=dark] :is(#projects,#skills,#credentials,footer){background:#0d1728}
-[data-theme=dark] #projects{background:linear-gradient(#0a1120,#0b1424)}
-[data-theme=dark] :is(article,.stats,dialog,dialog .bar,.thumb,.menu,.btn,.bar button,#theme,#filters button){background:var(--panel);color:var(--text);border-color:var(--line)}
-[data-theme=dark] :is(.visual,.contact){border-color:#3c547b}
-[data-theme=dark] :is(.tags span,.flow span,.switch,.switch button){background:var(--chip);color:#cfdef8;border-color:var(--line)}
-[data-theme=dark] :is(summary,.sources a,.project .meta,.profile a,.flow span){color:var(--blue)}
-[data-theme=dark] details p strong{color:var(--text)}
-[data-theme=dark] :is(.btn.primary,#filters button[aria-pressed=true],.switch button[aria-pressed=true]){color:white;background:#285edb;border-color:#467bf2}
-[data-theme=dark] :is(.btn,.menu,.contact,.bar button,#theme,#filters button,.thumb,.switch button):hover{border-color:#80abff;color:white;background:#244578}
-[data-theme=dark] :is(summary,.sources a,.profile a):hover{color:#c1d7ff}
-@media(max-width:740px){[data-theme=dark] nav{background:var(--panel)}}
+
+:root{--bg:#fff;--fg:#111;--soft:#555;--rule:#e4e4e4;--surface:#fafafa;--hover:#efefef;--grid:#0000000b;--glass:#ffffffed;--accent:#0070f3}
+[data-theme=dark]{color-scheme:dark;--bg:#050505;--fg:#fafafa;--soft:#aeaeae;--rule:#292929;--surface:#0d0d0d;--hover:#202020;--grid:#ffffff0c;--glass:#050505eb;--accent:#52a8ff}
+html,body{background:var(--bg);color:var(--fg)}
+body{--line:var(--rule);--blue:var(--fg);font-family:Inter,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+header{background:var(--glass);backdrop-filter:blur(18px)}
+header .wrap{height:68px}
+.logo{letter-spacing:-2px;font-size:25px}
+nav{font-size:14px;gap:28px}
+p,nav,.stats span,.meta,.employment li,.employment p,footer{color:var(--soft)}
+header .contact,.btn,#theme,.menu,#filters button,.bar button{background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;font-weight:500;box-shadow:none}
+#theme{font-size:13px;min-height:36px}
+.btn.primary,header .contact,#filters button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg);box-shadow:none}
+.btn:not(.primary):hover,#theme:hover,#filters button[aria-pressed=false]:hover,.menu:hover,.bar button:hover{background:var(--hover);border-color:var(--soft);color:var(--fg)}
+.btn.primary:hover,header .contact:hover{opacity:.84;background:var(--fg);color:var(--bg)}
+.btn svg [fill=white]{fill:var(--bg)}
+.hero{background:var(--bg);border-bottom:1px solid var(--line)}
+.hero .wrap{border-inline:1px solid var(--line)}
+.intro{min-height:clamp(460px,39vw,560px);isolation:isolate;padding:54px 4%}
+.intro:before{content:"";position:absolute;inset:0;z-index:-2;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:48px 48px;background-position:center;mask-image:linear-gradient(90deg,#0002,#000)}
+.copy{width:60%}
+.art{position:absolute;inset:0 0 0 auto;width:49%;height:100%;transform:none;z-index:-1;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 27%,#000 98%,transparent)}
+.label,.project .meta{font:500 12px/1.5 ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:.12em;color:var(--soft)}
+.role{color:var(--fg)}
+.role:before{width:7px;height:7px;background:var(--accent);box-shadow:0 0 0 4px var(--grid)}
+h1{font-size:clamp(45px,5.75vw,80px);font-weight:700;letter-spacing:-.075em;margin:19px 0}
+h1 b,.logo b{color:var(--fg)}
+.intro p{font-size:clamp(17px,1.45vw,20px);max-width:490px;letter-spacing:-.02em}
+.links{gap:9px}
+.links .btn{padding:10px 14px}
+.stats{position:relative;background:var(--surface);box-shadow:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:26px 0}
+.stats:before,.stats:after{content:"";position:absolute;top:-7px;left:-7px;width:13px;height:13px;background:linear-gradient(var(--soft),var(--soft)) center/1px 100% no-repeat,linear-gradient(var(--soft),var(--soft)) center/100% 1px no-repeat}
+.stats:after{left:auto;right:-7px}
+.stats strong{font-size:clamp(28px,2.8vw,39px);letter-spacing:-.06em}
+.stats span{display:block;font-size:13px;padding:4px 10px 0;line-height:1.4}
+#projects,#skills,#credentials,footer{background:var(--bg)}
+#skills,#credentials,footer{background:var(--surface);border-block:1px solid var(--line)}
+h2{letter-spacing:-.055em}
+article{border-radius:12px;background:var(--bg)}
+article:hover{border-color:color-mix(in srgb,var(--soft) 46%,var(--line))}
+.tags span,.row span,.flow span{background:var(--surface);color:var(--soft);border:1px solid var(--line);border-radius:6px;font-size:13px}
+.flow span{color:var(--fg)}
+.sources a,.profile a,summary,details p strong{color:var(--fg)}
+.sources a:hover,.profile a:hover,summary:hover{color:var(--soft)}
+.sources a:after{content:" ↗"}
+.visual,.thumb{border-color:var(--line);border-radius:9px}
+.thumb::after{background:var(--bg);color:var(--fg);border-color:var(--line)}
+.switch,dialog .bar,dialog{background:var(--surface);color:var(--fg)}
+.switch button,.bar .switch button{background:transparent;color:var(--soft);border:1px solid transparent;font-size:13px}
+.switch button:hover,.bar .switch button:hover{background:var(--hover);color:var(--fg)}
+.switch button[aria-pressed=true]{background:var(--bg);border-color:var(--line);color:var(--fg);box-shadow:none}
+dialog{border:1px solid var(--line)}
+dialog::backdrop{background:#000b}
+:focus-visible{outline:2px solid var(--accent)}
+@media(min-width:741px) and (max-width:1020px){nav{gap:13px}.intro{padding-inline:3%}.copy{width:64%}.art{width:43%}.intro p{max-width:90%}}
+@media(max-width:740px){
+header .wrap{height:62px}
+nav{gap:0;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .contact{background:none;color:var(--fg);border:0}
+.intro{padding:44px 6% 0;min-height:0}
+.copy{width:100%}
+h1{font-size:10.4vw}
+.art{display:block;position:relative;inset:auto;width:115%;height:clamp(144px,46vw,232px);margin:6px -7.5% 0;mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+.stats{padding:20px 0}
+.stats span{font-size:12px}
+.links .btn{font-size:13px;padding:10px}
+}
+@media(max-width:380px){.copy .links .btn{padding:9px 5px;font-size:12px}}
 </style></head>
 <body id="top"><header><div class="wrap"><a class="logo" href="#top" aria-label="Rohan Hazarika home">RH<b>.</b></a><button type="button" class="menu" aria-controls="navigation" aria-expanded="false">Menu</button><nav id="navigation"><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#credentials">Credentials</a><a href="#about">About</a><a class="contact" href="#contact">Contact</a></nav>
 <button id="theme" type="button" aria-label="Switch to light mode">
@@ -91,7 +142,55 @@ details p {max-width:76ch;margin-bottom:10px}
 <div class="links"><a class="btn primary resume" href="Rohan_Hazarika_Resume.pdf" download="Rohan_Hazarika_Resume.pdf"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download Resume</a><a class="btn" href="mailto:rohanhrk1999@gmail.com"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></g></svg>Email me</a>
 <a class="btn" href="https://github.com/rohanhrk"><svg viewBox="0 0 24 24"><path d="M12 0a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.4.7-4.1-1.4-4.1-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.9 1.3 1.9 1.3 1.1 1.9 2.8 1.4 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.3-3.2-.1-.3-.6-1.6.1-3.3 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.2 3 .1 3.3.8.8 1.3 1.9 1.3 3.2 0 4.7-2.8 5.7-5.5 6 .5.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 0"/></svg>GitHub</a>
 <a class="btn" href="https://www.linkedin.com/in/rohan-hazarika/"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="3"/><path fill="white" d="M4 9h3v11H4zm5.5 0h3v1.5C14 8 20 7.5 20 13.5V20h-3.2v-6c0-3.3-4-3.1-4 0v6H9.5Z"/><circle fill="white" cx="5.5" cy="5.5" r="1.8"/></svg>LinkedIn</a></div></div>
-<img class="art" src="stack.svg" alt=""></div>
+<svg aria-hidden="true" class="art" viewBox="0 0 560 480" preserveAspectRatio="none" fill="none" stroke="currentColor">
+<path d="M-20 133.0 C110 120.0 165 477.0 280 240.0 S457 26.0 590 178.0" stroke-width=".85" opacity="0.79"/>
+<path d="M-20 138.3 C110 127.4 165 468.9 280 238.4 S457 34.8 590 181.1" stroke-width=".85" opacity="0.78"/>
+<path d="M-20 143.7 C110 134.8 165 460.7 280 236.9 S457 43.6 590 184.3" stroke-width=".85" opacity="0.76"/>
+<path d="M-20 149.0 C110 142.1 165 452.6 280 235.3 S457 52.4 590 187.4" stroke-width=".85" opacity="0.75"/>
+<path d="M-20 154.3 C110 149.5 165 444.4 280 233.7 S457 61.2 590 190.6" stroke-width=".85" opacity="0.74"/>
+<path d="M-20 159.7 C110 156.9 165 436.3 280 232.1 S457 70.0 590 193.7" stroke-width=".85" opacity="0.73"/>
+<path d="M-20 165.0 C110 164.3 165 428.1 280 230.6 S457 78.9 590 196.9" stroke-width=".85" opacity="0.71"/>
+<path d="M-20 170.3 C110 171.7 165 420.0 280 229.0 S457 87.7 590 200.0" stroke-width=".85" opacity="0.70"/>
+<path d="M-20 175.7 C110 179.0 165 411.9 280 227.4 S457 96.5 590 203.1" stroke-width=".85" opacity="0.69"/>
+<path d="M-20 181.0 C110 186.4 165 403.7 280 225.9 S457 105.3 590 206.3" stroke-width=".85" opacity="0.68"/>
+<path d="M-20 186.3 C110 193.8 165 395.6 280 224.3 S457 114.1 590 209.4" stroke-width=".85" opacity="0.66"/>
+<path d="M-20 191.7 C110 201.2 165 387.4 280 222.7 S457 122.9 590 212.6" stroke-width=".85" opacity="0.65"/>
+<path d="M-20 197.0 C110 208.6 165 379.3 280 221.1 S457 131.7 590 215.7" stroke-width=".85" opacity="0.64"/>
+<path d="M-20 202.3 C110 216.0 165 371.1 280 219.6 S457 140.5 590 218.9" stroke-width=".85" opacity="0.63"/>
+<path d="M-20 207.7 C110 223.3 165 363.0 280 218.0 S457 149.3 590 222.0" stroke-width=".85" opacity="0.61"/>
+<path d="M-20 213.0 C110 230.7 165 354.9 280 216.4 S457 158.1 590 225.1" stroke-width=".85" opacity="0.60"/>
+<path d="M-20 218.3 C110 238.1 165 346.7 280 214.9 S457 167.0 590 228.3" stroke-width=".85" opacity="0.59"/>
+<path d="M-20 223.7 C110 245.5 165 338.6 280 213.3 S457 175.8 590 231.4" stroke-width=".85" opacity="0.58"/>
+<path d="M-20 229.0 C110 252.9 165 330.4 280 211.7 S457 184.6 590 234.6" stroke-width=".85" opacity="0.56"/>
+<path d="M-20 234.3 C110 260.2 165 322.3 280 210.1 S457 193.4 590 237.7" stroke-width=".85" opacity="0.55"/>
+<path d="M-20 239.7 C110 267.6 165 314.1 280 208.6 S457 202.2 590 240.9" stroke-width=".85" opacity="0.54"/>
+<path d="M-20 245.0 C110 275.0 165 306.0 280 207.0 S457 211.0 590 244.0" stroke-width=".85" opacity="0.53"/>
+<path d="M-20 250.3 C110 282.4 165 297.9 280 205.4 S457 219.8 590 247.1" stroke-width=".85" opacity="0.51"/>
+<path d="M-20 255.7 C110 289.8 165 289.7 280 203.9 S457 228.6 590 250.3" stroke-width=".85" opacity="0.50"/>
+<path d="M-20 261.0 C110 297.1 165 281.6 280 202.3 S457 237.4 590 253.4" stroke-width=".85" opacity="0.49"/>
+<path d="M-20 266.3 C110 304.5 165 273.4 280 200.7 S457 246.2 590 256.6" stroke-width=".85" opacity="0.47"/>
+<path d="M-20 271.7 C110 311.9 165 265.3 280 199.1 S457 255.0 590 259.7" stroke-width=".85" opacity="0.46"/>
+<path d="M-20 277.0 C110 319.3 165 257.1 280 197.6 S457 263.9 590 262.9" stroke-width=".85" opacity="0.45"/>
+<path d="M-20 282.3 C110 326.7 165 249.0 280 196.0 S457 272.7 590 266.0" stroke-width=".85" opacity="0.44"/>
+<path d="M-20 287.7 C110 334.0 165 240.9 280 194.4 S457 281.5 590 269.1" stroke-width=".85" opacity="0.42"/>
+<path d="M-20 293.0 C110 341.4 165 232.7 280 192.9 S457 290.3 590 272.3" stroke-width=".85" opacity="0.41"/>
+<path d="M-20 298.3 C110 348.8 165 224.6 280 191.3 S457 299.1 590 275.4" stroke-width=".85" opacity="0.40"/>
+<path d="M-20 303.7 C110 356.2 165 216.4 280 189.7 S457 307.9 590 278.6" stroke-width=".85" opacity="0.39"/>
+<path d="M-20 309.0 C110 363.6 165 208.3 280 188.1 S457 316.7 590 281.7" stroke-width=".85" opacity="0.37"/>
+<path d="M-20 314.3 C110 371.0 165 200.1 280 186.6 S457 325.5 590 284.9" stroke-width=".85" opacity="0.36"/>
+<path d="M-20 319.7 C110 378.3 165 192.0 280 185.0 S457 334.3 590 288.0" stroke-width=".85" opacity="0.35"/>
+<path d="M-20 325.0 C110 385.7 165 183.9 280 183.4 S457 343.1 590 291.1" stroke-width=".85" opacity="0.34"/>
+<path d="M-20 330.3 C110 393.1 165 175.7 280 181.9 S457 352.0 590 294.3" stroke-width=".85" opacity="0.32"/>
+<path d="M-20 335.7 C110 400.5 165 167.6 280 180.3 S457 360.8 590 297.4" stroke-width=".85" opacity="0.31"/>
+<path d="M-20 341.0 C110 407.9 165 159.4 280 178.7 S457 369.6 590 300.6" stroke-width=".85" opacity="0.30"/>
+<path d="M-20 346.3 C110 415.2 165 151.3 280 177.1 S457 378.4 590 303.7" stroke-width=".85" opacity="0.29"/>
+<path d="M-20 351.7 C110 422.6 165 143.1 280 175.6 S457 387.2 590 306.9" stroke-width=".85" opacity="0.27"/>
+<path d="M-20 357.0 C110 430.0 165 135.0 280 174.0 S457 396.0 590 310.0" stroke-width=".85" opacity="0.26"/>
+<path d="M457 68h10m-5 -5v10" opacity=".5"/>
+<path d="M105 384h10m-5 -5v10" opacity=".5"/>
+<path d="M325 385h10m-5 -5v10" opacity=".5"/>
+<path d="M195 98h10m-5 -5v10" opacity=".5"/>
+</svg></div>
 <div class="stats"><div><strong>7</strong><span>End-to-End Projects</span></div><div><strong>16</strong><span>Architecture &amp; Data Model Diagrams</span></div><div><strong>100K+</strong><span>Records Processed</span></div><div><strong>193</strong><span>dbt Tests Executed</span></div></div></div></div>
 <section id="projects"><div class="wrap"><div class="label">Portfolio</div><h2>Data engineering projects</h2>
 <div id="filters" role="group" aria-label="Filter projects"></div><div id="work"></div>
