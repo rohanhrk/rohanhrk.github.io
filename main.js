@@ -74,6 +74,43 @@ const projects=[
         "Auto Loader ingests marketplace events. Spark SQL flags invalid rows and tracks changes to customers and merchants. Gold tables feed Genie views for order and delivery analysis."
     ]
 ];
+const pipelineStories={
+    "8": [
+        "Which cities brought in the most booking value last month?",
+        "The booking file contains the amount, the listing file contains the city, and the host file identifies who manages the property. Snowflake loads all three from Amazon S3. I use dbt to set aside invalid records and link each booking to its property and host.",
+        "The report keeps one row per booking. Analysts can compare cities or hosts without counting a stay twice, even when a host’s details change."
+    ],
+    "50": [
+        "What if a supplier bills for 100 units but the warehouse received only 90?",
+        "I built a PostgreSQL dataset that tracks purchases from order to payment. In the AWS design, DMS copies new and changed records to Amazon S3. Glue then matches each invoice line with the purchase order and the warehouse receipt.",
+        "Finance can use Athena to see the 10-unit difference and investigate whether a delivery is missing or the invoice needs correcting."
+    ],
+    "9": [
+        "What happens when an airline corrects a booking amount?",
+        "Databricks picks up new files for bookings, flights, airports and passengers. Lakeflow sets aside invalid records and uses the booking ID to apply corrections. If a fare changes from ₹5,000 to ₹4,500, the total falls by ₹500 and the booking count stays at one.",
+        "dbt connects each booking to its flight and passenger details. Analysts can then compare routes by booking count and total fares."
+    ],
+    "44": [
+        "Which video categories attract the most views in each country?",
+        "On a schedule, AWS Lambda collects YouTube’s trending lists for ten countries. Glue puts the records into a common format. The pipeline checks for missing fields and outdated data before publishing. If a check fails, it stops the update and sends an alert.",
+        "Analysts can use Athena to compare each category’s share of daily views and see which channels appear most often."
+    ],
+    "32": [
+        "Why are customers returning a particular product more often?",
+        "The assistant uses Databricks SQL to compare orders and returns over time. It then searches for relevant passages in customer reviews, support tickets and policy documents. For example, a rise in returns might coincide with repeated complaints about sizing.",
+        "The answer pairs the return rate with source references. A product manager can read the complaints and decide whether to investigate the size guide."
+    ],
+    "37": [
+        "Which customers should the team contact before their contracts expire?",
+        "Lakeflow brings new and updated Salesforce records into Databricks. The pipeline groups them by account and checks renewal dates, product usage and unresolved support cases. An account moves up the list when renewal is close, usage drops and support issues remain open.",
+        "The team gets a ranked list with the reasons behind each score, so it can prepare for the next customer call."
+    ],
+    "40": [
+        "Which restaurants had the most late deliveries last week?",
+        "Databricks picks up new marketplace files, and Spark checks the records before linking orders to delivery events. The pipeline keeps earlier versions of merchant details, so a restaurant that changes its name can still be identified as it appeared when an order was placed.",
+        "Operations teams can compare late deliveries with total orders for each restaurant and decide where to investigate delays."
+    ]
+};
 const gallery={
     "8": [
         [
@@ -188,7 +225,13 @@ work.innerHTML=projects.map(([id,group,name,repo,intro,stack,flow,detail,extra,l
 <div class="switch" role="group" aria-label="${name} diagrams">${switches(id)}</div>
 </div>
 </div>
-<details><summary>How the pipeline works</summary><div class="flow">${tags(flow)}</div><p>${detail}</p></details>
+<details>
+    <summary>How the pipeline works</summary>
+    <p style="margin-top:16px"><strong>${pipelineStories[id][0]}</strong></p>
+    <p style="margin-top:8px">${pipelineStories[id][1]}</p>
+    <p style="margin-top:8px">${pipelineStories[id][2]}</p>
+    <div class="flow">${tags(flow)}</div>
+</details>
 </article>`).join('');
 filters.onclick=e=>{
     if(e.target.tagName!=='BUTTON')return;
