@@ -7,7 +7,7 @@ const projects=[
         "I joined booking, listing and host data to report booking value by host and city while keeping one row per booking.",
         "Amazon S3|Snowflake|dbt|SQL|Python",
         "S3 files|Snowflake staging|Bronze|Validation|Silver|Gold",
-        "Rejected rows retain their failure reasons in quarantine. Three dbt snapshots track changes in hosts, listings and bookings. I reconcile the fact table with a wide reporting table to catch duplicate joins. One dbt build recorded 192 passes and one warning across 193 tests.",
+        "Snowflake loads booking, listing and host files from S3. dbt quarantines invalid rows, tracks changes with snapshots and builds a booking fact table and a wide reporting table.",
         "data-engineering-projects/tree/main/airbnb-cloud-analytics-v2",
         "Version 2"
     ],
@@ -19,7 +19,7 @@ const projects=[
         "I built a PostgreSQL procurement dataset and reconciled 86,872 rows. The lakehouse design connects purchase orders, receipts and invoices for three-way matching.",
         "PostgreSQL|AWS DMS|AWS Glue|PySpark|Apache Iceberg",
         "PostgreSQL|AWS DMS|Amazon S3|Glue and Iceberg|Athena",
-        "I tested repeatable batches of 100 and 1,000 changes locally. The AWS design uses DMS to capture changes, Glue to merge them into Iceberg tables and Athena to analyse procurement spend.",
+        "In the AWS design, DMS captures PostgreSQL changes in S3. Glue merges them into Iceberg tables and compares orders, receipts and invoices to flag discrepancies for review in Athena.",
         "data-engineering-notes-2026/tree/main/Module_14-Projects/enterprise-p2p-aws-lakehouse/p2p-aws-learning",
         "AWS implementation"
     ],
@@ -31,7 +31,7 @@ const projects=[
         "I turned four CSV feeds into booking-level data for airline, passenger, airport and route analysis. Corrections update booked value without increasing the booking count.",
         "Databricks|PySpark|Delta Lake|Lakeflow|dbt",
         "CSV feeds|Auto Loader|Bronze Delta|Silver AUTO CDC|Gold star schema",
-        "Auto Loader tracks new files. Silver separates rejected records and applies accepted changes in sequence. Gold joins the latest booking state to dimensions. Rerunning unchanged inputs should leave both booking counts and booked value stable."
+        "Auto Loader ingests new files. Lakeflow quarantines invalid records and applies corrections with AUTO CDC. dbt joins bookings to flights, airports and passenger history for route and revenue analysis."
     ],
     [
         44,
@@ -41,7 +41,7 @@ const projects=[
         "I collect trending videos across ten countries to compare regional patterns. A failed quality check stops publication and sends an alert.",
         "Lambda|AWS Glue|Step Functions|Athena",
         "YouTube API|Lambda|S3 Bronze|Glue Silver|Quality gate|Gold|Athena",
-        "Step Functions coordinates ingestion and Glue transformations. A Lambda check inspects row counts, nulls, schema, ranges and freshness. Only passing data reaches Gold. SNS reports the outcome, and Athena queries the tables through the Glue Data Catalog."
+        "Lambda collects trending videos from ten countries. Glue standardizes the records, and Step Functions blocks publication if quality checks fail. Athena exposes daily trends, channel rankings and category view shares."
     ],
     [
         32,
@@ -51,7 +51,7 @@ const projects=[
         "I built a retail assistant that pairs SQL metrics with evidence from synthetic reviews, support tickets and policy documents.",
         "Databricks|Lakebase|RAG|Streamlit",
         "Retail data|Delta tables|SQL metrics and vector retrieval|Assistant|Streamlit",
-        "The structured path computes metrics from retail tables. The retrieval path chunks text and looks up relevant passages in Lakebase. The assistant can use either path or combine them to explain a trend with supporting evidence."
+        "Databricks SQL calculates return rates and issue counts. The assistant pairs those metrics with relevant passages from Lakebase so users can trace each answer back to its evidence."
     ],
     [
         37,
@@ -61,7 +61,7 @@ const projects=[
         "I combined about 50,000 records from five Salesforce objects to help customer success teams identify accounts at risk before renewal.",
         "Salesforce|Lakeflow Connect|Lakeflow Designer|SQL",
         "Salesforce|Lakeflow Connect|Raw tables|Designer|Gold risk model|Serving tables",
-        "Lakeflow Connect ingests account, contact, opportunity, case and product usage data incrementally. Designer prepares trusted entities. The Gold model brings support and usage signals together at the account level. Separate development and production schemas keep test refreshes isolated."
+        "Lakeflow Connect imports Salesforce changes. The pipeline combines renewal dates, support cases and usage trends into an account risk score, then ranks accounts for customer success follow-up."
     ],
     [
         40,
@@ -71,13 +71,109 @@ const projects=[
         "I built a batch pipeline for 100,000 simulated marketplace records across five datasets. It keeps a history of dimension changes for delivery and order analysis.",
         "PySpark|Auto Loader|Delta Lake|Unity Catalog",
         "Source files|Bronze|Silver|Gold|Genie views",
-        "Auto Loader ingests new files into Bronze. Eight quality rules separate invalid rows for review. Silver standardizes the accepted records and tracks changes with SCD Type 2. Gold facts and aggregates feed SQL views for business reporting."
+        "Auto Loader ingests marketplace events. Spark SQL flags invalid rows and tracks changes to customers and merchants. Gold tables feed Genie views for order and delivery analysis."
     ]
 ];
-const models={"8": "One fact row per booking. Surrogate keys identify historical dimension records. The OBT keeps the booking grain so its row count and totals can be reconciled against the fact table.", "9": "One row per booking. Booking date measures sales activity and flight date measures travel activity. The airport key comes from the booking. The flight dimension holds the route origin and destination.", "50": "Logical transaction model. Match billed quantities to the order and goods received before settlement. Aggregate receipts by order line and payments by invoice before joining to avoid multiplying amounts.", "44": "Three Gold tables summarize validated video snapshots at different levels of detail. Channel rankings span dates. Compare daily totals with categories only after grouping by region and day.", "32": "Logical model. Daily product measures and issue counts use different grouping keys. Roll up issues to product and date before joining daily sales so each product total is counted once.", "37": "Logical model. Each account combines sales, support and product usage signals. Summarizing cases and usage by account keeps multiple support tickets from duplicating opportunities.", "40": "Logical model. Orders connect customers and merchants to delivery activity and payment records. Summarize transactions and delivery events separately by order before comparing net sales and delivery times.", "50": "PostgreSQL changes move through S3 and Iceberg into procurement reporting. The repository documents local reconciliation separately from the AWS target architecture."};
+const gallery={
+    "8": [
+        [
+            "Architecture",
+            "airbnb-architecture.jpg",
+            ""
+        ],
+        [
+            "Source model",
+            "airbnb-source-model.jpg",
+            "Each host can manage multiple listings, and each listing can receive multiple bookings."
+        ],
+        [
+            "Gold model",
+            "airbnb-gold-model.jpg",
+            "The proposed Gold model links booking facts to historical dimension records so reports can reflect changes over time."
+        ]
+    ],
+    "50": [
+        [
+            "Architecture",
+            "p2p-architecture.jpg",
+            ""
+        ],
+        [
+            "AI architecture",
+            "p2p-ai-architecture.jpg",
+            "The proposed Bedrock assistant translates procurement questions into SQL for analysis in Athena."
+        ],
+        [
+            "Source model",
+            "p2p-source-model.jpg",
+            "The relational design connects 16 datasets across requisitions, purchase orders, receipts, supplier invoices and payments."
+        ],
+        [
+            "Gold model",
+            "p2p-gold-model.jpg",
+            "Four proposed fact tables share seven dimensions for comparing procurement spend, deliveries, invoices and payments."
+        ]
+    ],
+    "9": [
+        [
+            "Architecture",
+            "flight-architecture.jpg",
+            ""
+        ],
+        [
+            "Data model",
+            "flight-data-model.jpg",
+            "Each fact row represents one booking. Flight, airport and passenger dimensions add route, location and historical passenger details."
+        ]
+    ],
+    "44": [
+        [
+            "Architecture",
+            "youtube-architecture.jpg",
+            ""
+        ]
+    ],
+    "32": [
+        [
+            "Architecture",
+            "productpulse-architecture.jpg",
+            ""
+        ],
+        [
+            "Data model",
+            "productpulse-data-model.jpg",
+            "Daily product metrics track orders, returns and ratings. Issue metrics break down feedback and support tickets by product, date and issue tag."
+        ]
+    ],
+    "37": [
+        [
+            "Architecture",
+            "salesforce-architecture.jpg",
+            ""
+        ],
+        [
+            "Data model",
+            "salesforce-data-model.jpg",
+            "The account model brings together opportunities, support cases and product usage to explain renewal risk for each customer."
+        ]
+    ],
+    "40": [
+        [
+            "Architecture",
+            "uber-architecture.jpg",
+            ""
+        ],
+        [
+            "Data model",
+            "uber-data-model.jpg",
+            "Marketplace facts link to historical dimensions so analysts can compare order volumes and delivery performance as customers and merchants change."
+        ]
+    ]
+};
 const root='https://github.com/rohanhrk/';
 const tags=list=>list.split('|').map(t=>'<span>'+t+'</span>').join('');
-const imagePath=id=>'architecture-'+id+(id===50?'.svg':'.png');
+const imagePath=id=>gallery[id][0][1];
+const switches=id=>gallery[id].map(([label],j)=>`<button data-index="${j}" aria-pressed="${j===0}">${label}</button>`).join('');
 const filters=document.querySelector('#filters');
 const work=document.querySelector('#work');
 filters.innerHTML=['All',...new Set(projects.map(p=>p[1]))].map(t=>`<button aria-pressed="${t==='All'}">${t}</button>`).join('');
@@ -89,7 +185,7 @@ work.innerHTML=projects.map(([id,group,name,repo,intro,stack,flow,detail,extra,l
 <div class="sources"><a href="${root+repo}" target="_blank" rel="noopener">View on GitHub</a>${extra?`<a href="${root+extra}" target="_blank" rel="noopener">${label}</a>`:''}</div></div>
 <div class="visual">
 <button class="thumb" aria-label="Enlarge diagram for ${name}"><img loading="lazy" src="${imagePath(id)}" alt="${name} architecture"></button>
-<div class="switch" role="group" aria-label="${name} diagrams"><button aria-pressed="true">Architecture</button><button aria-pressed="false">Data model</button></div>
+<div class="switch" role="group" aria-label="${name} diagrams">${switches(id)}</div>
 </div>
 </div>
 <details><summary>How the pipeline works</summary><div class="flow">${tags(flow)}</div><p>${detail}</p></details>
@@ -106,35 +202,41 @@ function scaleImage(state){
     view.scrollTo(0,0);
 }
 let current;
-function selectDiagram(i,model){
+const controls=modal.querySelector('.switch');
+function selectDiagram(i,j){
     const [id,,name,,,,,detail]=projects[i];
+    const [label,file,description]=gallery[id][j];
     const card=work.children[i];
     const image=card.querySelector('img');
-    const label=model?'Data model':'Architecture';
-    image.src=model?'models-'+id+'.svg':imagePath(id);
-    image.alt=name+' · '+label+'. '+(model?models[id]:detail);
-    for(const group of [card.querySelector('.switch'),modal.querySelector('.switch')]){
-        for(const button of group.children)button.setAttribute('aria-pressed',button.textContent===label);
+    const caption=description||detail;
+    image.src=file;
+    image.alt=name+' · '+label+'. '+caption;
+    card.dataset.selected=j;
+    for(const group of [card.querySelector('.switch'),controls]){
+        for(const button of group.children)button.setAttribute('aria-pressed',Number(button.dataset.index)===j);
     }
-    diagram.src=image.src;
+    diagram.src=file;
     diagram.alt=image.alt;
     document.querySelector('#diagram-title').textContent=name;
-    document.querySelector('#caption').textContent=model?models[id]:detail;
+    document.querySelector('#caption').textContent=caption;
     scaleImage(false);
 }
 work.querySelectorAll('.visual').forEach((panel,i)=>{
-    panel.querySelector('.thumb').onclick=()=>{
+    panel.onclick=event=>{
+        const button=event.target.closest('button');
+        if(!button)return;
         current=i;
-        selectDiagram(i,panel.querySelector('.switch').lastElementChild.matches('[aria-pressed=true]'));
+        const id=projects[i][0];
+        controls.innerHTML=switches(id);
+        controls.hidden=gallery[id].length===1;
+        selectDiagram(i,Number(button.dataset.index??work.children[i].dataset.selected??0));
         modal.showModal();
     };
-    panel.querySelectorAll('.switch button').forEach((button,j)=>button.onclick=()=>{
-        current=i;
-        selectDiagram(i,j===1);
-        modal.showModal();
-    });
 });
-modal.querySelectorAll('.switch button').forEach((button,j)=>button.onclick=()=>selectDiagram(current,j===1));
+controls.onclick=event=>{
+    const button=event.target.closest('button');
+    if(button)selectDiagram(current,Number(button.dataset.index));
+};
 zoom.onclick=diagram.onclick=()=>scaleImage(!view.classList.contains('large'));
 document.querySelector('#close').onclick=()=>modal.close();
 const skills={

@@ -34,3 +34,11 @@ dialog .bar{position:sticky;top:0;background:white;z-index:1}
 #viewport,#diagram{max-height:64dvh}
 .large #diagram{max-height:none}
 @media(max-width:760px){.bar .switch{order:5;width:100%}.bar{gap:6px;padding:10px}.bar h3{margin:0}#diagram,#viewport{max-height:50dvh}}
+
+.switch[hidden]{display:none}
+.switch{flex-wrap:wrap}
+.switch button{flex:1 1 auto;min-height:42px}
+.switch:has(button:nth-child(4)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.switch:has(button:nth-child(4)) button{white-space:normal;padding:8px}
+@media(max-width:480px){.switch button{font-size:13px;padding:8px 5px}}
+@media(max-height:500px){dialog .bar{position:static}}
