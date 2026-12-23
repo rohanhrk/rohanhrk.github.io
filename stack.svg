@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 490" fill="none">
+<defs>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="1.1" fill="#7598ef"/></pattern>
+<radialGradient id="fade"><stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+<mask id="m"><rect width="600" height="490" fill="url(#fade)"/></mask>
+<linearGradient id="edge"><stop stop-color="#537ffe"/><stop offset=".48" stop-color="#2456ea"/><stop offset=".505" stop-color="#729cff"/><stop offset="1" stop-color="#c2ddff"/></linearGradient>
+<linearGradient id="glass" x2=".4" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#abcaff"/></linearGradient>
+<linearGradient id="blue" x2="1" y2=".7"><stop stop-color="#94c3ff"/><stop offset=".55" stop-color="#427dff"/><stop offset="1" stop-color="#1445ed"/></linearGradient>
+<filter id="blur" x="-60%" y="-90%" width="220%" height="300%"><feGaussianBlur stdDeviation="18"/></filter>
+<path id="top" d="M-145 -7 L-13 -78 Q0 -85 13 -78 L145 -7 Q158 0 145 7 L13 78 Q0 85 -13 78 L-145 7 Q-158 0 -145 -7Z"/>
+<g id="base"><path d="M-151.5 0V20 Q-152 24 -145 27L-13 98Q0 105 13 98L145 27Q152 23 151.5 20V0" fill="url(#edge)" stroke="#4675fa"/><use href="#top" fill="url(#glass)" stroke="#6796ff" stroke-width="1.6"/><use href="#top" transform="scale(.966)" stroke="white"/><path d="M-128 22l25 13m6 3 6 3" stroke="white" stroke-linecap="round" stroke-width="3"/></g>
+<g id="node"><ellipse rx="9" ry="5" stroke="#578aff" fill="white"/><ellipse rx="4" ry="2.4" fill="#255aff"/></g>
+<g id="circuit" stroke="#89adff" stroke-width="1.3"><path d="M0 0l-218 118h-48m266-90L-124 96v40l-78 42M0 54l-83 45v50l-44 24v35M0 0l-202 -109v-44M0 22l-222 -120h-48M0 48l-211 -114 -51 27M0 77l-201 -108 -53 29" /><use href="#node" x="-266" y="118"/><use href="#node" x="-202" y="178"/><use href="#node" x="-127" y="208"/><use href="#node" x="-202" y="-153"/><use href="#node" x="-270" y="-98"/><use href="#node" x="-262" y="-39"/><use href="#node" x="-254" y="-2"/></g>
+<g id="cube"><path d="M0 -12L20 -1V22L0 33 -20 22V-1Z" fill="url(#edge)" stroke="#4477ff"/><path d="M0 -12L20 -1 0 10 -20 -1Z" fill="url(#glass)" stroke="#4477ff"/></g>
+</defs>
+<rect width="600" height="490" fill="url(#dots)" opacity=".65" mask="url(#m)"/>
+<g transform="translate(300 237)">
+<use href="#circuit"/><use href="#circuit" transform="scale(-1 1) translate(0 -25)"/>
+<path stroke="#769aff" stroke-dasharray="4 5" d="M-151 -85V104M151 -85V104M0 -201V-100M0 100V212M-82 -132V-189M83 -132V-166"/>
+<use href="#node" y="-201"/><use href="#node" y="212"/>
+<use href="#top" y="130" fill="#427cff" filter="url(#blur)" opacity=".45"/>
+<use href="#base" y="86"/><use href="#top" y="86" transform="translate(0 15) scale(.82)" fill="url(#blue)" opacity=".65"/>
+<use href="#base"/><use href="#top" transform="scale(.82)" fill="url(#blue)" opacity=".8"/>
+<use href="#base" y="-86"/><use href="#top" y="-86" fill="url(#blue)" stroke="#a3cfff"/>
+<g transform="translate(0 -86) scale(1 .54) rotate(45)" stroke="#fff" opacity=".28"><path d="M-90 -60H90M-90 -30H90M-90 0H90M-90 30H90M-90 60H90M-60 -90V90M-30 -90V90M0 -90V90M30 -90V90M60 -90V90"/><rect x="-92" y="-92" width="184" height="184" rx="8"/></g>
+<g transform="translate(0 -94)" stroke="white" stroke-width="5" fill="#437dfa"><path d="M-33 0v19a33 13 0 0 0 66 0V0M-33 -18V0a33 13 0 0 0 66 0v-18"/><ellipse cy="-18" rx="33" ry="13"/></g>
+<use href="#cube" x="-215" y="38"/><use href="#cube" x="215" y="-128"/><use href="#cube" transform="translate(192 114) scale(.7)"/><use href="#cube" transform="translate(-100 -177) scale(.56)"/>
+</g></svg>
