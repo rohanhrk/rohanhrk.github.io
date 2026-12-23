@@ -4,41 +4,17 @@ const projects=[
         "Snowflake",
         "Airbnb Modern Data Stack",
         "data-engineering-notes-2026/tree/main/Module_14-Projects/airbnb-cloud-analytics-platform",
-        "I joined booking, listing and host data to report booking value by host and city while keeping one row per booking.",
+        "Booking amounts, property locations and host details arrive in separate files. A booking can appear twice if a report matches it to two versions of the same host.",
         "Amazon S3|Snowflake|dbt|SQL|Python",
         "S3 files|Snowflake staging|Bronze|Validation|Silver|Gold",
-        "Snowflake loads booking, listing and host files from S3. dbt quarantines invalid rows, tracks changes with snapshots and builds a booking fact table and a wide reporting table.",
-        "data-engineering-projects/tree/main/airbnb-cloud-analytics-v2",
-        "Version 2"
-    ],
-    [
-        50,
-        "AWS",
-        "Enterprise Procure-to-Pay (P2P) Lakehouse",
-        "data-engineering-projects/tree/main/enterprise-p2p-aws-lakehouse",
-        "I built a PostgreSQL procurement dataset and reconciled 86,872 rows. The lakehouse design connects purchase orders, receipts and invoices for three-way matching.",
-        "PostgreSQL|AWS DMS|AWS Glue|PySpark|Apache Iceberg",
-        "PostgreSQL|AWS DMS|Amazon S3|Glue and Iceberg|Athena",
-        "In the AWS design, DMS captures PostgreSQL changes in S3. Glue merges them into Iceberg tables and compares orders, receipts and invoices to flag discrepancies for review in Athena.",
-        "data-engineering-notes-2026/tree/main/Module_14-Projects/enterprise-p2p-aws-lakehouse/p2p-aws-learning",
-        "AWS implementation"
-    ],
-    [
-        9,
-        "Databricks",
-        "Flight Analytics Lakehouse Platform",
-        "data-engineering-projects/tree/main/Databricks/flight-analytics-lakehouse-platform",
-        "I turned four CSV feeds into booking-level data for airline, passenger, airport and route analysis. Corrections update booked value without increasing the booking count.",
-        "Databricks|PySpark|Delta Lake|Lakeflow|dbt",
-        "CSV feeds|Auto Loader|Bronze Delta|Silver AUTO CDC|Gold star schema",
-        "Auto Loader ingests new files. Lakeflow quarantines invalid records and applies corrections with AUTO CDC. dbt joins bookings to flights, airports and passenger history for route and revenue analysis."
+        "Snowflake loads booking, listing and host files from S3. dbt quarantines invalid rows, tracks changes with snapshots and builds a booking fact table and a wide reporting table."
     ],
     [
         44,
         "AWS",
         "YouTube Trending Data Pipeline",
         "youtube-data-analysis-pipeline",
-        "I collect trending videos across ten countries to compare regional patterns. A failed quality check stops publication and sends an alert.",
+        "A global ranking can hide regional preferences. Missing or outdated data from one country can also distort the comparison.",
         "Lambda|AWS Glue|Step Functions|Athena",
         "YouTube API|Lambda|S3 Bronze|Glue Silver|Quality gate|Gold|Athena",
         "Lambda collects trending videos from ten countries. Glue standardizes the records, and Step Functions blocks publication if quality checks fail. Athena exposes daily trends, channel rankings and category view shares."
@@ -48,17 +24,37 @@ const projects=[
         "Databricks",
         "ProductPulse AI",
         "productpulse-ai",
-        "I built a retail assistant that pairs SQL metrics with evidence from synthetic reviews, support tickets and policy documents.",
+        "Sales reports show when returns rise. The clues to why they rose are scattered across customer reviews and support tickets.",
         "Databricks|Lakebase|RAG|Streamlit",
         "Retail data|Delta tables|SQL metrics and vector retrieval|Assistant|Streamlit",
         "Databricks SQL calculates return rates and issue counts. The assistant pairs those metrics with relevant passages from Lakebase so users can trace each answer back to its evidence."
+    ],
+    [
+        9,
+        "Databricks",
+        "Flight Analytics Lakehouse Platform",
+        "data-engineering-projects/tree/main/Databricks/flight-analytics-lakehouse-platform",
+        "A revised fare can look like another sale. Counting both records inflates passenger demand and the value of bookings on that route.",
+        "Databricks|PySpark|Delta Lake|Lakeflow|dbt",
+        "CSV feeds|Auto Loader|Bronze Delta|Silver AUTO CDC|Gold star schema",
+        "Auto Loader ingests new files. Lakeflow quarantines invalid records and applies corrections with AUTO CDC. dbt joins bookings to flights, airports and passenger history for route and revenue analysis."
+    ],
+    [
+        50,
+        "AWS",
+        "Enterprise Procure-to-Pay (P2P) Lakehouse",
+        "data-engineering-projects/tree/main/enterprise-p2p-aws-lakehouse",
+        "The purchase order, receipt and invoice can each show a different quantity. Finance needs to find the mismatch before approving payment.",
+        "PostgreSQL|AWS DMS|AWS Glue|PySpark|Apache Iceberg",
+        "PostgreSQL|AWS DMS|Amazon S3|Glue and Iceberg|Athena",
+        "In the AWS design, DMS captures PostgreSQL changes in S3. Glue merges them into Iceberg tables and compares orders, receipts and invoices to flag discrepancies for review in Athena."
     ],
     [
         37,
         "Databricks",
         "Salesforce Renewal Risk Intelligence Platform",
         "salesforce-renewal-risk-dbx-pipeline",
-        "I combined about 50,000 records from five Salesforce objects to help customer success teams identify accounts at risk before renewal.",
+        "A renewal date alone tells the team little about customer satisfaction. Falling usage and unresolved tickets can reveal risks that a sales report misses.",
         "Salesforce|Lakeflow Connect|Lakeflow Designer|SQL",
         "Salesforce|Lakeflow Connect|Raw tables|Designer|Gold risk model|Serving tables",
         "Lakeflow Connect imports Salesforce changes. The pipeline combines renewal dates, support cases and usage trends into an account risk score, then ranks accounts for customer success follow-up."
@@ -68,7 +64,7 @@ const projects=[
         "Databricks",
         "Uber Eats Marketplace Lakehouse",
         "uber-eats-marketplace-lakehouse",
-        "I built a batch pipeline for 100,000 simulated marketplace records across five datasets. It keeps a history of dimension changes for delivery and order analysis.",
+        "Busy restaurants can have more late orders simply because they handle more deliveries. Raw counts make it hard to tell where delays are most frequent.",
         "PySpark|Auto Loader|Delta Lake|Unity Catalog",
         "Source files|Bronze|Silver|Gold|Genie views",
         "Auto Loader ingests marketplace events. Spark SQL flags invalid rows and tracks changes to customers and merchants. Gold tables feed Genie views for order and delivery analysis."
@@ -76,39 +72,39 @@ const projects=[
 ];
 const pipelineStories={
     "8": [
-        "Which cities brought in the most booking value last month?",
-        "The booking file contains the amount, the listing file contains the city, and the host file identifies who manages the property. Snowflake loads all three from Amazon S3. I use dbt to set aside invalid records and link each booking to its property and host.",
-        "The report keeps one row per booking. Analysts can compare cities or hosts without counting a stay twice, even when a host’s details change."
+        "Which cities bring in the most booking value?",
+        "Compare booking value by city and host while counting each stay once.",
+        "The booking file contains the amount, the listing file contains the city, and the host file identifies who manages the property. Snowflake loads all three from Amazon S3. I use dbt to set aside invalid records and link each booking to its property and host."
     ],
     "50": [
-        "What if a supplier bills for 100 units but the warehouse received only 90?",
-        "I built a PostgreSQL dataset that tracks purchases from order to payment. In the AWS design, DMS copies new and changed records to Amazon S3. Glue then matches each invoice line with the purchase order and the warehouse receipt.",
-        "Finance can use Athena to see the 10-unit difference and investigate whether a delivery is missing or the invoice needs correcting."
+        "A supplier bills for 100 units. The warehouse received 90. Should finance pay the full invoice?",
+        "Flag the 10-unit difference and trace it back to the original records.",
+        "I modeled the purchasing process in PostgreSQL, from requisitions to supplier payments. In the proposed AWS pipeline, DMS copies changes to S3. Glue matches invoice lines to orders and receipts, and finance can query discrepancies in Athena."
     ],
     "9": [
-        "What happens when an airline corrects a booking amount?",
-        "Databricks picks up new files for bookings, flights, airports and passengers. Lakeflow sets aside invalid records and uses the booking ID to apply corrections. If a fare changes from ₹5,000 to ₹4,500, the total falls by ₹500 and the booking count stays at one.",
-        "dbt connects each booking to its flight and passenger details. Analysts can then compare routes by booking count and total fares."
+        "Did bookings grow, or did the airline just correct a fare?",
+        "Update the fare while keeping one booking, so route comparisons stay accurate.",
+        "Databricks picks up new files for bookings, flights, airports and passengers. Lakeflow sets aside invalid records and uses the booking ID to apply corrections. If a fare changes from ₹5,000 to ₹4,500, the total falls by ₹500 and the booking count stays at one. dbt then links the booking to its route and passenger history."
     ],
     "44": [
-        "Which video categories attract the most views in each country?",
-        "On a schedule, AWS Lambda collects YouTube’s trending lists for ten countries. Glue puts the records into a common format. The pipeline checks for missing fields and outdated data before publishing. If a check fails, it stops the update and sends an alert.",
-        "Analysts can use Athena to compare each category’s share of daily views and see which channels appear most often."
+        "Which video categories attract the most views in each market?",
+        "Compare daily view share across ten countries using data that passes quality checks.",
+        "AWS Lambda collects each country’s trending list on a schedule. Glue puts the records into a common format. The pipeline checks for missing fields and outdated data before publishing. If a check fails, it stops the update and sends an alert. Athena lets analysts compare categories by country and date."
     ],
     "32": [
-        "Why are customers returning a particular product more often?",
-        "The assistant uses Databricks SQL to compare orders and returns over time. It then searches for relevant passages in customer reviews, support tickets and policy documents. For example, a rise in returns might coincide with repeated complaints about sizing.",
-        "The answer pairs the return rate with source references. A product manager can read the complaints and decide whether to investigate the size guide."
+        "Why are customers returning this product more often?",
+        "Check the figures against customer feedback before changing a product or its size guide.",
+        "The assistant uses Databricks SQL to compare orders and returns over time. It then searches for relevant passages in customer reviews, support tickets and policy documents. For example, a rise in returns might coincide with repeated complaints about sizing. The answer includes references so the reader can check the evidence."
     ],
     "37": [
-        "Which customers should the team contact before their contracts expire?",
-        "Lakeflow brings new and updated Salesforce records into Databricks. The pipeline groups them by account and checks renewal dates, product usage and unresolved support cases. An account moves up the list when renewal is close, usage drops and support issues remain open.",
-        "The team gets a ranked list with the reasons behind each score, so it can prepare for the next customer call."
+        "Which accounts need attention before renewal?",
+        "Prioritise outreach and see which issues to raise on each call.",
+        "Lakeflow imports Salesforce changes into Databricks. The pipeline groups records by account and scores renewal risk using contract dates, product usage and open cases. The team gets a ranked list with the reasons behind each score."
     ],
     "40": [
-        "Which restaurants had the most late deliveries last week?",
-        "Databricks picks up new marketplace files, and Spark checks the records before linking orders to delivery events. The pipeline keeps earlier versions of merchant details, so a restaurant that changes its name can still be identified as it appeared when an order was placed.",
-        "Operations teams can compare late deliveries with total orders for each restaurant and decide where to investigate delays."
+        "Which restaurants have an unusually high rate of late deliveries?",
+        "Compare late orders as a share of total deliveries for each restaurant.",
+        "Spark checks incoming files and links orders to delivery events. The model keeps historical merchant details so orders stay tied to the correct restaurant even after a name change. Analysts can then compare late deliveries with total orders over the same period."
     ]
 };
 const gallery={
@@ -213,13 +209,25 @@ const imagePath=id=>gallery[id][0][1];
 const switches=id=>gallery[id].map(([label],j)=>`<button data-index="${j}" aria-pressed="${j===0}">${label}</button>`).join('');
 const filters=document.querySelector('#filters');
 const work=document.querySelector('#work');
-filters.innerHTML=['All',...new Set(projects.map(p=>p[1]))].map(t=>`<button aria-pressed="${t==='All'}">${t}</button>`).join('');
-work.innerHTML=projects.map(([id,group,name,repo,intro,stack,flow,detail,extra,label])=>`
-<article data-group="${group}">
+const featuredIds=new Set([8,44,32]);
+const aiIds=new Set([32,37]);
+const projectScope={
+    8:'One dbt run completed 193 tests with 192 passes and one warning.',
+    44:'The pipeline compares trending videos across 10 countries.',
+    32:'The demo uses synthetic reviews and support tickets alongside policy documents.',
+    9:'Four source files connect bookings with flights, passengers and airports.',
+    50:'I reconciled 86,872 records in PostgreSQL. The AWS diagram shows the proposed architecture.',
+    37:'The risk model draws on about 50,000 records from five Salesforce objects.',
+    40:'I used 100,000 simulated marketplace records across five datasets.'
+};
+filters.innerHTML=['All','Featured','AWS','Databricks','Snowflake','AI integration'].map(t=>`<button aria-pressed="${t==='All'}">${t}</button>`).join('');
+work.innerHTML=projects.map(([id,group,name,repo,intro,stack,flow,detail])=>`
+<article id="${id===32?'productpulse':'project-'+id}" data-group="${group}">
 <div class="project">
-<div><div class="meta">${group}</div><h3>${name}</h3>
-<p>${intro}</p><div class="tags">${tags(stack)}</div>
-<div class="sources"><a href="${root+repo}" target="_blank" rel="noopener">View on GitHub</a>${extra?`<a href="${root+extra}" target="_blank" rel="noopener">${label}</a>`:''}</div></div>
+<div><div class="meta">${group}${featuredIds.has(id)?'<span class="featured">Featured</span>':''}</div><h3>${name}</h3>
+<div class="problem"><span>Business problem</span><h4>${pipelineStories[id][0]}</h4><p>${intro}</p></div>
+<p class="decision"><b>Use case</b> ${pipelineStories[id][1]}</p><div class="tags">${tags(stack)}</div>
+<div class="sources"><a href="${root+repo}" target="_blank" rel="noopener">View on GitHub</a></div></div>
 <div class="visual">
 <button class="thumb" aria-label="Enlarge diagram for ${name}"><img loading="lazy" src="${imagePath(id)}" alt="${name} architecture"></button>
 <div class="switch" role="group" aria-label="${name} diagrams">${switches(id)}</div>
@@ -227,17 +235,25 @@ work.innerHTML=projects.map(([id,group,name,repo,intro,stack,flow,detail,extra,l
 </div>
 <details>
     <summary>How the pipeline works</summary>
-    <p style="margin-top:16px"><strong>${pipelineStories[id][0]}</strong></p>
-    <p style="margin-top:8px">${pipelineStories[id][1]}</p>
     <p style="margin-top:8px">${pipelineStories[id][2]}</p>
+    <p class="scope"><b>Project detail</b> ${projectScope[id]}</p>
     <div class="flow">${tags(flow)}</div>
 </details>
 </article>`).join('');
 filters.onclick=e=>{
     if(e.target.tagName!=='BUTTON')return;
     for(const b of filters.children)b.setAttribute('aria-pressed',b===e.target);
-    for(const a of work.children)a.hidden=e.target.textContent!=='All'&&a.dataset.group!==e.target.textContent;
+    const category=e.target.textContent;
+    projects.forEach(([id,group],i)=>{
+        const visible=category==='All'||category===group||
+            (category==='Featured'&&featuredIds.has(id))||
+            (category==='AI integration'&&aiIds.has(id));
+        work.children[i].hidden=!visible;
+    });
 };
+document.querySelector('#about a[href="#productpulse"]').addEventListener('click',()=>{
+    if(document.getElementById('productpulse').hidden)filters.firstElementChild.click();
+});
 const modal=document.querySelector('dialog'),diagram=document.querySelector('#diagram'),zoom=document.querySelector('#zoom'),view=document.querySelector('#viewport');
 function scaleImage(state){
     view.classList.toggle('large',state);
@@ -283,13 +299,13 @@ controls.onclick=event=>{
 zoom.onclick=diagram.onclick=()=>scaleImage(!view.classList.contains('large'));
 document.querySelector('#close').onclick=()=>modal.close();
 const skills={
-    'Languages & processing':'Python|SQL|Jinja|Apache Spark|PySpark|YARN|NoSQL',
-    'Data modeling & quality':'Data modeling|Dimensional modeling|SCD Type 2|Data warehousing|Data warehouse architecture|Medallion architecture|Data quality',
-    'Pipelines & orchestration':'Pipeline design|ETL|ELT|Incremental data processing|dbt|Apache Airflow|Apache Kafka|AWS Step Functions|Amazon Kinesis',
-    'Databricks & lakehouse':'Databricks|Azure Databricks|Delta Lake|Unity Catalog|Auto Loader|Lakeflow|Lakeflow Connect|Lakeflow Designer|Lakebase|Databricks Apps',
-    'Cloud & warehouses':'AWS|Amazon S3|AWS Glue|Amazon EMR|AWS Lambda|Amazon RDS|Amazon Redshift|Amazon Athena|Snowflake',
-    'Operations & access':'Amazon CloudWatch|AWS IAM|Amazon SNS|Amazon SQS|Docker|Git|GitHub|Bitbucket',
-    'AI & data applications':'Streamlit|Retrieval-augmented generation (RAG)|Vector search|Model Context Protocol (MCP)'
+    "Programming & processing": "Python|SQL|Apache Spark (PySpark)|Jinja",
+    "Pipelines & orchestration": "ETL & ELT|Incremental processing|dbt|Apache Airflow|Apache Kafka|AWS Step Functions|Amazon Kinesis",
+    "Warehousing & data modeling": "Snowflake|Amazon Redshift|Dimensional modeling|SCD Type 2|Medallion architecture|Data quality",
+    "Databricks": "Delta Lake|Unity Catalog|Auto Loader|Lakeflow Connect & Designer|Lakebase|Databricks Apps",
+    "AWS services": "Amazon S3|AWS Glue|AWS Lambda|Amazon Athena|Amazon EMR|Amazon RDS|IAM|CloudWatch",
+    "AI integration": "Large language models|Retrieval-augmented generation (RAG)|Vector search|AI agents|Model Context Protocol (MCP)|Streamlit",
+    "Development tools": "Git|GitHub|Docker|Bitbucket"
 };
 document.querySelector('#tools').innerHTML=Object.entries(skills).map(([name,list])=>`<div class="row"><h3>${name}</h3><div class="tags">${tags(list)}</div></div>`).join('');
 const links=document.querySelector('.links').cloneNode(true);

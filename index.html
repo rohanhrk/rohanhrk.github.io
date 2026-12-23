@@ -14,7 +14,7 @@ try {
 @media(max-width:400px){nav{gap:11px;font-size:13px}.btn{padding:9px 10px}.links{gap:6px}.btn svg{width:15px}.contact{padding:5px 8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-#credentials{background:#f6f9fe}
+#education{background:#f6f9fe}
 .profile .row{padding:26px 0;align-items:baseline}
 .profile h3{font-size:21px}
 .profile .meta{margin-top:7px;overflow-wrap:anywhere}
@@ -79,8 +79,8 @@ h1 b,.logo b{color:var(--fg)}
 .stats:after{left:auto;right:-7px}
 .stats strong{font-size:clamp(28px,2.8vw,39px);letter-spacing:-.06em}
 .stats span{display:block;font-size:13px;padding:4px 10px 0;line-height:1.4}
-#projects,#skills,#credentials,footer{background:var(--bg)}
-#skills,#credentials,footer{background:var(--surface);border-block:1px solid var(--line)}
+#projects,#skills,#education,footer{background:var(--bg)}
+#skills,#education,footer{background:var(--surface);border-block:1px solid var(--line)}
 h2{letter-spacing:-.055em}
 article{border-radius:12px;background:var(--bg)}
 article:hover{border-color:color-mix(in srgb,var(--soft) 46%,var(--line))}
@@ -112,8 +112,26 @@ h1{font-size:10.4vw}
 .links .btn{font-size:13px;padding:10px}
 }
 @media(max-width:380px){.copy .links .btn{padding:9px 5px;font-size:12px}}
+#work .problem{margin-top:18px}
+.problem span,.decision b{font:600 11px/1.5 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--soft)}
+.problem h4{font-size:19px;margin:4px 0 0;line-height:1.35;letter-spacing:-.025em}
+.project .problem p{margin:8px 0 12px}
+.project .decision{border-left:2px solid var(--accent);padding-left:12px;font-size:15px;color:var(--fg);margin:14px 0 20px}
+.decision b{display:block;margin-bottom:2px}
+#tools .row{align-items:baseline}
+#tools .row h3{font-size:17px}
+#tools .tags span{background:var(--bg);color:var(--fg);padding:5px 11px}
+#about .row p{font-size:16px}
+#about p+p{margin-top:14px}
+#about a{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
+.project .meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.featured{color:var(--fg);display:inline-flex;align-items:center;gap:7px}
+.featured::before{content:"";background:var(--accent);width:6px;height:6px;border-radius:50%}
+#work article[hidden]{display:none}
+#work .scope{font-size:14px;color:var(--soft);margin:12px 0 4px}
+#work .scope b{font-weight:600;color:var(--fg)}
 </style></head>
-<body id="top"><header><div class="wrap"><a class="logo" href="#top" aria-label="Rohan Hazarika home">RH<b>.</b></a><button type="button" class="menu" aria-controls="navigation" aria-expanded="false">Menu</button><nav id="navigation"><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#credentials">Credentials</a><a href="#about">About</a><a class="contact" href="#contact">Contact</a></nav>
+<body id="top"><header><div class="wrap"><a class="logo" href="#top" aria-label="Rohan Hazarika home">RH<b>.</b></a><button type="button" class="menu" aria-controls="navigation" aria-expanded="false">Menu</button><nav id="navigation"><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#about">About</a><a class="contact" href="#contact">Contact</a></nav>
 <button id="theme" type="button" aria-label="Switch to light mode">
 <svg aria-hidden="true" class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
 <svg aria-hidden="true" class="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg>
@@ -191,7 +209,7 @@ h1{font-size:10.4vw}
 <path d="M325 385h10m-5 -5v10" opacity=".5"/>
 <path d="M195 98h10m-5 -5v10" opacity=".5"/>
 </svg></div>
-<div class="stats"><div><strong>7</strong><span>End-to-End Projects</span></div><div><strong>16</strong><span>Architecture &amp; Data Model Diagrams</span></div><div><strong>100K+</strong><span>Records Processed</span></div><div><strong>193</strong><span>dbt Tests Executed</span></div></div></div></div>
+<div class="stats"><div><strong>7</strong><span>End-to-End Projects</span></div><div><strong>16</strong><span>Architecture &amp; Data Model Diagrams</span></div><div><strong>1M+</strong><span>Total Data Records</span></div><div><strong>193</strong><span>dbt Tests Executed</span></div></div></div></div>
 <section id="projects"><div class="wrap"><div class="label">Portfolio</div><h2>Data engineering projects</h2>
 <div id="filters" role="group" aria-label="Filter projects"></div><div id="work"></div>
 <dialog aria-labelledby="diagram-title"><div class="bar"><h3 id="diagram-title"></h3><div class="switch" role="group" aria-label="Diagram type"><button>Architecture</button><button>Data model</button></div><button id="zoom">Zoom in</button><button id="close">Close</button></div><div id="viewport"><img id="diagram" alt=""></div><p id="caption"></p></dialog></div></section>
@@ -211,12 +229,24 @@ h1{font-size:10.4vw}
 </ul></div></div>
 <a href="https://www.linkedin.com/in/rohan-hazarika/">View my LinkedIn profile</a>
 </section>
-<section id="credentials" class="profile"><div class="wrap">
-<div class="label">Credentials</div><h2>Education &amp; certifications</h2>
-<div class="row"><h3>Education</h3><div><h3>B.Tech. in Electrical Engineering</h3><p>National Institute of Technology Silchar</p><p class="meta">July 2019 – May 2023 · Silchar, Assam, India</p></div></div>
-<div class="row"><h3>Course certificate</h3><div><h3>Learn C++ Programming – Beginner to Advanced – Deep Dive in C++</h3><p>Udemy · Issued June 2020</p><p class="meta">Credential ID · UC-fb896930-8867-4ae4-a4f2-529d383b079a</p></div></div>
+<section id="education" class="profile"><div class="wrap">
+<div class="label">Background</div><h2>Education</h2>
+<div class="row"><h3>2019 – 2023</h3><div><h3>B.Tech. in Electrical Engineering</h3><p>National Institute of Technology Silchar</p><p class="meta">July 2019 – May 2023 · Silchar, Assam, India</p></div></div>
 </div></section>
-<section id="about" class="wrap"><div class="label">About me</div><h2>How I work</h2><p>I like to start with a question an analyst might ask. If a customer changes a booking, will the report show the right amount and still count just one booking?</p><br><p>That question shapes how I build pipelines. I keep the original records, track changes over time and check totals after each transformation. When a record fails validation, I keep the reason alongside it so I can trace the issue back to its source.</p></section>
+<section id="about" class="wrap">
+<div class="label">About me</div><h2>How I work with data</h2>
+<div class="row"><h3>My background</h3><div>
+<p>I studied electrical engineering at NIT Silchar and worked as a Solution Delivery Analyst at Deloitte USI. I supported eight Oracle Fusion modules across HR, finance and supply chain, investigated production issues and helped manage access to more than 100 reports and folders.</p>
+<p>That experience shaped two questions I ask when building a pipeline. Can someone trace a number back to its source? Who should have access to it?</p>
+</div></div>
+<div class="row"><h3>Building reliable pipelines</h3><div>
+<p>I start with the decision a team needs to make. For example, an airline comparing demand across routes needs to know whether a new record represents another booking or a correction to an existing fare.</p>
+<p>I use Python, SQL and PySpark to process changes, keep the original records and check totals. If a record fails validation, I keep the reason with it so I can investigate the issue and rerun the affected data.</p>
+</div></div>
+<div class="row"><h3>Integrating AI</h3><div>
+<p>In <a href="#productpulse">ProductPulse AI</a>, I connected sales and returns data with customer reviews and support tickets. SQL calculates the return rate. The assistant then finds relevant feedback and cites the passages it used, so a product manager can check the evidence before deciding what to change.</p>
+</div></div>
+</section>
 <section id="contact" class="wrap"><div class="label">Contact</div><h2>Let’s talk data engineering.</h2><p>Get in touch about a role, a project or a technical question.</p></section></main>
 <footer><div class="wrap">© 2026 Rohan Hazarika<a href="#top">Back to top</a></div></footer>
-<script src="main.js"></script></body></html>
+<script src="main.js?v=business-first"></script></body></html>
