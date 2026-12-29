@@ -42,3 +42,10 @@ dialog .bar{position:sticky;top:0;background:white;z-index:1}
 .switch:has(button:nth-child(4)) button{white-space:normal;padding:8px}
 @media(max-width:480px){.switch button{font-size:13px;padding:8px 5px}}
 @media(max-height:500px){dialog .bar{position:static}}
+
+/* Deployment and accessibility refinements */
+.status{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:5px;padding:3px 7px;font:500 11px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.02em;color:var(--soft);text-transform:none}
+#filters button{min-height:42px}
+.thumb:focus-visible,.switch button:focus-visible,#filters button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+dialog{max-height:94dvh;overflow:hidden}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
