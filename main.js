@@ -55,9 +55,9 @@ const projects=[
         "Salesforce Renewal Risk Intelligence Platform",
         "salesforce-renewal-risk-dbx-pipeline",
         "A renewal date alone tells the team little about customer satisfaction. Falling usage and unresolved tickets can reveal risks that a sales report misses.",
-        "Salesforce|Lakeflow Connect|Lakeflow Designer|SQL",
-        "Salesforce|Lakeflow Connect|Raw tables|Designer|Gold risk model|Serving tables",
-        "Lakeflow Connect imports Salesforce changes. The pipeline combines renewal dates, support cases and usage trends into an account risk score, then ranks accounts for customer success follow-up."
+        "Salesforce|Databricks|PySpark|Delta Lake|SQL",
+        "Salesforce objects|Batch ingestion|Bronze and Silver|Gold risk model|Serving tables",
+        "The pipeline brings together account, contact, opportunity, support-case and product-usage data. It prepares the source records for analysis and combines renewal context, customer activity and open issues into an account-level risk view."
     ],
     [
         40,
@@ -206,6 +206,7 @@ const gallery={
 const root='https://github.com/rohanhrk/';
 const tags=list=>list.split('|').map(t=>'<span>'+t+'</span>').join('');
 const imagePath=id=>gallery[id][0][1];
+const projectStatus={50:"Proposed AWS design"};
 const switches=id=>gallery[id].map(([label],j)=>`<button data-index="${j}" aria-pressed="${j===0}">${label}</button>`).join('');
 const filters=document.querySelector('#filters');
 const work=document.querySelector('#work');
@@ -218,13 +219,13 @@ const projectScope={
     9:'Four source files connect bookings with flights, passengers and airports.',
     50:'I reconciled 86,872 records in PostgreSQL. The AWS diagram shows the proposed architecture.',
     37:'The risk model draws on about 50,000 records from five Salesforce objects.',
-    40:'I used 100,000 simulated marketplace records across five datasets.'
+    40:'The latest run landed 12 source datasets and recorded 4,206 rows across the Bronze raw tables.'
 };
 filters.innerHTML=['All','Featured','AWS','Databricks','Snowflake','AI integration'].map(t=>`<button aria-pressed="${t==='All'}">${t}</button>`).join('');
 work.innerHTML=projects.map(([id,group,name,repo,intro,stack,flow,detail])=>`
 <article id="${id===32?'productpulse':'project-'+id}" data-group="${group}">
 <div class="project">
-<div><div class="meta">${group}${featuredIds.has(id)?'<span class="featured">Featured</span>':''}</div><h3>${name}</h3>
+<div><div class="meta">${group}${featuredIds.has(id)?'<span class="featured">Featured</span>':''}${projectStatus[id]?'<span class="status">'+projectStatus[id]+'</span>':''}</div><h3>${name}</h3>
 <div class="problem"><span>Business problem</span><h4>${pipelineStories[id][0]}</h4><p>${intro}</p></div>
 <p class="decision"><b>Use case</b> ${pipelineStories[id][1]}</p><div class="tags">${tags(stack)}</div>
 <div class="sources"><a href="${root+repo}" target="_blank" rel="noopener">View on GitHub</a></div></div>
@@ -296,6 +297,9 @@ controls.onclick=event=>{
     const button=event.target.closest('button');
     if(button)selectDiagram(current,Number(button.dataset.index));
 };
+modal.addEventListener('click',event=>{
+    if(event.target===modal)modal.close();
+});
 zoom.onclick=diagram.onclick=()=>scaleImage(!view.classList.contains('large'));
 document.querySelector('#close').onclick=()=>modal.close();
 const skills={
