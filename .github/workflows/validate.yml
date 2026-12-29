@@ -1,0 +1,42 @@
+name: Validate static portfolio
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check JavaScript syntax
+        run: node --check main.js
+
+      - name: Verify required site files and local assets
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          required = ["index.html", "main.js", "projects.css", "Rohan_Hazarika_Resume.pdf"]
+          missing = [name for name in required if not Path(name).is_file()]
+          if missing:
+              raise SystemExit(f"Missing required site files: {missing}")
+          source = Path("main.js").read_text(encoding="utf-8")
+          assets = set(re.findall(r'"([^"]+\\.(?:jpg|png|svg))"', source))
+          missing_assets = sorted(asset for asset in assets if not Path(asset).is_file())
+          if missing_assets:
+              raise SystemExit(f"Missing referenced image assets: {missing_assets}")
+          print(f"Validated {len(assets)} referenced image assets.")
+          PY
