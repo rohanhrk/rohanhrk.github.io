@@ -34,7 +34,7 @@ jobs:
           if missing:
               raise SystemExit(f"Missing required site files: {missing}")
           source = Path("main.js").read_text(encoding="utf-8")
-          assets = set(re.findall(r'"([^"]+\\.(?:jpg|png|svg))"', source))
+          assets = set(re.findall(r'"([^"]+\.(?:jpg|png|svg))"', source))
           missing_assets = sorted(asset for asset in assets if not Path(asset).is_file())
           if missing_assets:
               raise SystemExit(f"Missing referenced image assets: {missing_assets}")
